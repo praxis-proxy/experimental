@@ -20,6 +20,11 @@ ignore = [
   # pinned praxis-ai dependency. RustSec reports no safe upgrade; remove this
   # exception when praxis-ai's AWS Smithy dependency chain no longer requires it.
   "RUSTSEC-2026-0441",
+  # RustSec marks chrono and chrono-tz unmaintained with no safe upgrade.
+  # Track migration in praxis-proxy/ai#2011:
+  # https://github.com/praxis-proxy/ai/issues/2011
+  "RUSTSEC-2026-0543", # chrono
+  "RUSTSEC-2026-0555", # chrono-tz (via regorus / praxis-policy)
 ]
 
 [licenses]
