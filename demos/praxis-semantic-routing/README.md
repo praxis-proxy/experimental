@@ -16,6 +16,16 @@ and choose one of two classifier backends.
 [Architecture](architecture.md) explains how both paths handle eligibility,
 evidence, and backend selection.
 
+## What to watch
+
+- **Classifier ranking.** See how the supplied conversation changes the
+  leading complexity label.
+- **Selected route.** Follow the highlighted path to the smaller or larger
+  model.
+- **Backend receipt.** Check which model and output cap actually reached the
+  backend. The streaming scene also shows when the first and final events
+  arrived.
+
 ## Video
 
 <!-- Add the hosted walkthrough link here before opening the PR. -->
@@ -31,10 +41,11 @@ cd praxis-tracing/praxis-semantic-routing/native-demo
 ./serve.sh
 ```
 
-Open <http://127.0.0.1:4184/>. Choose a scene and click **Replay request**. Watch
-the classifier ranking and highlighted route, then check the backend receipt
-for the model and token cap. **Reset requests** clears the ledger. Replay sends
-no inference traffic.
+1. Open <http://127.0.0.1:4184/>.
+2. Choose a scene and click **Replay request**.
+3. Use **Reset requests** to clear the ledger. Replay sends no inference traffic.
+
+### The four scenes
 
 | Replay scene | Leading label | Model received | Output cap |
 | --- | --- | --- | ---: |
@@ -57,11 +68,16 @@ Use the [AI qualification branch][ai] for the xtask, the
 The xtask checks the Core checkout against the gateway lockfile and verifies
 its fixture and model artifact digests.
 
-You need Rust and Cargo, Docker, Kind, kubectl, Python, CMake, a compatible
-Protobuf compiler, and enough disk and memory for the release builds and
-container images. See the [xtask prerequisites][xtask] for the supported tool
-versions and exact `PROTOC` binary. Export its executable path in `PROTOC`
-before running the preflight. No inference-provider credentials are needed.
+### Prerequisites
+
+- Rust and Cargo, Docker, Kind, kubectl, Python, and CMake.
+- The [xtask's supported tool versions and pinned Protobuf compiler][xtask].
+  Set `PROTOC` to the compiler's executable path before preflight.
+- Disk and memory for release builds and container images.
+
+The demo uses simulated inference and requires no provider credentials.
+
+### Get the branches and model artifacts
 
 From an empty working directory:
 
@@ -132,15 +148,14 @@ stop.
 
 ## What the demo verifies
 
-Both modes passed Kubernetes traffic checks with a real classifier and
-simulated generation. The native run verified explicit-model preservation,
-denials before classifier disclosure, model eligibility, artifact and token
-limits, controlled fallback, progressive streaming, and HTTP/1 cancellation
-without backend dispatch. Native configuration rollback and deployed HTTP/2
-cancellation with a healthy sibling stream remain outside the demonstrated
-scope. The simulators establish routing and streaming behavior. Real model
-quality, inference costs, and production authorization need separate
-evaluation.
+- **Both modes.** Real classifier evidence drives model selection and backend
+  dispatch. Simulated generation exercises progressive streaming.
+- **Native mode.** The run also verified explicit-model preservation, disclosure
+  denials, model eligibility, artifact and token limits, controlled fallback,
+  and HTTP/1 cancellation without backend dispatch.
+- **Outside the demonstrated scope.** Native configuration rollback, deployed
+  HTTP/2 cancellation with a healthy sibling stream, production authorization,
+  real generation quality, and inference costs.
 
 [ai]: https://github.com/nerdalert/ai/tree/test/native-default-kind-qualification
 [xtask]: https://github.com/nerdalert/ai/tree/test/native-default-kind-qualification/tests/e2e/semantic-routing
