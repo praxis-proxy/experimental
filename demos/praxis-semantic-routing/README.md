@@ -4,6 +4,9 @@ This demo shows how Praxis can choose a model for a Chat Completions request.
 When automatic selection is enabled, Praxis uses classifier evidence from the
 supplied messages and selects a model from the pool the operator has approved.
 
+<!-- markdownlint-disable-next-line MD034 -->
+https://github.com/user-attachments/assets/f8e3ee45-7b06-4e6b-a949-bd80bdf5cbc2
+
 By default, Praxis honors the application's model choice and skips
 classification. Operators can enable automatic selection on a listener
 and choose one of two classifier backends.
@@ -25,10 +28,6 @@ evidence, and backend selection.
 - **Backend receipt.** Check which model and output cap actually reached the
   backend. The streaming scene also shows when the first and final events
   arrived.
-
-## Video
-
-<!-- Add the hosted walkthrough link here before opening the PR. -->
 
 ## Replay the native dashboard
 
