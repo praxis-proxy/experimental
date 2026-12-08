@@ -1,13 +1,12 @@
 # Semantic model selection with Praxis
 
-The same follow-up can ask for a fact or a mathematical proof. Praxis can use
-the messages that came before it to select a model. The application keeps
-using the Chat Completions API, and the operator controls which models can
-serve each request.
+This demo shows how Praxis can choose a model for a Chat Completions request.
+When automatic selection is enabled, Praxis uses classifier evidence from the
+supplied messages and selects a model from the pool the operator has approved.
 
-By default, Praxis preserves the model the application asks for and makes no
-classifier call. An administrator can enable automatic model selection for a
-configured listener. That listener can use either classifier:
+By default, Praxis honors the application's model choice and skips
+classification. Operators can enable automatic selection on a listener
+and choose one of two classifier backends.
 
 | Classifier | When to use it |
 | --- | --- |
