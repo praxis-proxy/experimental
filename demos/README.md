@@ -4,6 +4,7 @@ Demonstrations of experimental Praxis features live in this directory.
 
 ## Available Demos
 
+- [Praxis semantic model selection](praxis-semantic-routing/README.md)
 - [Praxis AI Gateway Networking (AGN/Grid) - Dynamo signals and routing][grid-dynamo]
 - [Praxis AI Gateway Networking (AGN/Grid) - Distributed token rate limiting][grid-rate-limit]
 - [Praxis AI Gateway Networking (AGN/Grid) - Intelligent Overflow][grid-overflow]
