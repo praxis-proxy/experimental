@@ -20,7 +20,7 @@
 # Stage 1: Build
 # ------------------------------------------------------------------------------
 
-FROM registry.access.redhat.com/ubi9/ubi:9.8@sha256:803a35a0a8e6a84e8d8b00ae862ac501526211c9b11a61b0fda2afe9c6e4834f AS builder
+FROM registry.access.redhat.com/ubi9/ubi:9.9@sha256:6636b79fba9e5044360366f189333c30b5ce528efd92c40c68b074592b971fcd AS builder
 
 # Praxis AI's PostgreSQL store and signing support build against system
 # OpenSSL. The runtime library is already supplied by UBI minimal.
@@ -131,7 +131,7 @@ RUN --mount=type=cache,target=/root/.cargo/registry \
 # Stage 2: Runtime
 # ------------------------------------------------------------------------------
 
-FROM registry.access.redhat.com/ubi9/ubi-minimal:9.8@sha256:1d7c5517a4a1a8e2688620b39ee980e82505ca1ab7ae5541b5463120ae9b3897
+FROM registry.access.redhat.com/ubi9/ubi-minimal:9.9@sha256:08d4c70f1baf6537a0728656cf7942d561e74a35916509d205b6519861266352
 
 # Re-declare in this stage: ARG scope does not cross FROM boundaries.
 ARG FEATURES=""
