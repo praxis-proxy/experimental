@@ -2,7 +2,6 @@
 name = "praxis-experimental-server"
 description = "Experimental Praxis AI gateway server composing the stock praxis-ai server with this workspace's filters"
 repository = "https://github.com/praxis-proxy/experimental"
-homepage = "https://github.com/praxis-proxy/experimental"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

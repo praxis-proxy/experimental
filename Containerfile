@@ -36,9 +36,9 @@ ENV CARGO_REGISTRIES_CRATES_IO_PROTOCOL=sparse \
 
 # Keep in lockstep with rust-toolchain.toml. Both checksums are the official
 # ones published alongside the tarballs at static.rust-lang.org.
-ARG RUST_VERSION=1.96.1
-ARG RUST_SHA256_X86_64=d29ccb1559a177c4e72291f6e5f629de7fe8885e7521ca47802627544b121e95
-ARG RUST_SHA256_AARCH64=3abcb9489d001d95f30e8cfe68118be85afb0adbf0a9b21438909719689c08fb
+ARG RUST_VERSION=1.100.1
+ARG RUST_SHA256_X86_64=cf0d1dc00dbccc0bc63ec0bdb3da8bafe3e969cb3fbfa36dc5e6205467a50fea
+ARG RUST_SHA256_AARCH64=480fe52727ce7372f0b2597c24e462bb3f25d1dc534a05c3e003cf7254e69153
 
 RUN set -eu; \
     case "$(uname -m)" in \

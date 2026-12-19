@@ -2,7 +2,6 @@
 name = "experimental-probe"
 description = "Probe crate that verifies the experimental workspace toolchain, lint, and security configuration"
 repository = "https://github.com/praxis-proxy/experimental"
-homepage = "https://github.com/praxis-proxy/experimental"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
