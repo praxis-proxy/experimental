@@ -3,3 +3,4 @@ extend-exclude = ["Cargo.lock", "target/"]
 
 [default.extend-words]
 # Add project-specific identifiers that typos flags incorrectly.
+Noy = "Noy" # Maintainer given name
