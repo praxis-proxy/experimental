@@ -882,7 +882,7 @@ impl RouteError {
     clippy::too_many_lines,
     reason = "unwrap/expect/panic and terse helpers are acceptable in tests"
 )]
-mod tests {
+pub(crate) mod tests {
     use std::{
         net::SocketAddr,
         sync::{
@@ -908,7 +908,7 @@ mod tests {
     static TEST_TIME: praxis_core::time::SystemTimeSource = praxis_core::time::SystemTimeSource;
 
     /// Builds a POST request for `path`.
-    fn make_request(path: &str) -> Request {
+    pub(crate) fn make_request(path: &str) -> Request {
         Request {
             method: http::Method::POST,
             uri: path.parse().expect("test path is a valid URI"),
@@ -944,7 +944,10 @@ mod tests {
     }
 
     /// Builds a filter context, mirroring every field of `HttpFilterContext`.
-    fn make_ctx<'ctx>(request: &'ctx Request, client: Option<&'ctx SubRequestClient>) -> HttpFilterContext<'ctx> {
+    pub(crate) fn make_ctx<'ctx>(
+        request: &'ctx Request,
+        client: Option<&'ctx SubRequestClient>,
+    ) -> HttpFilterContext<'ctx> {
         HttpFilterContext {
             buffered_request_body: None,
             body_done_indices: Vec::new(),
@@ -2051,9 +2054,49 @@ mod tests {
         );
     }
 
+    #[test]
+    fn judge_response_limit_is_one_mib() {
+        assert_eq!(MAX_JUDGE_RESPONSE_BYTES, 1_048_576);
+    }
+
+    #[test]
+    fn translation_proof_requires_every_field() {
+        for (path, fields) in [
+            (
+                "/v1/responses",
+                &[
+                    (RESPONSES_FORMAT, "openai_responses"),
+                    (RESPONSES_TRANSLATION_ARMED, "true"),
+                ][..],
+            ),
+            (
+                "/v1/messages",
+                &[
+                    (ANTHROPIC_FORMAT, "anthropic_messages"),
+                    (ANTHROPIC_TRANSLATED_MODEL, "client-model"),
+                    (ANTHROPIC_TRANSLATED_STREAMING, "false"),
+                ][..],
+            ),
+        ] {
+            let request = make_request(path);
+            for &(missing, _) in fields {
+                let mut ctx = make_ctx(&request, None);
+                for &(key, value) in fields {
+                    if key != missing {
+                        ctx.set_metadata(key, value);
+                    }
+                }
+                capture_translation_proof(&mut ctx, path);
+                assert!(!extension_proves_translation(&ctx, path), "missing {missing}");
+            }
+        }
+    }
+
     #[tokio::test]
     async fn body_limit_rejects_with_413_and_a_raised_limit_accepts_the_same_body() {
-        let oversized = chat_body(&"x".repeat(DEFAULT_MAX_BODY_BYTES));
+        let padding = DEFAULT_MAX_BODY_BYTES + 1 - chat_body("").len();
+        let oversized = chat_body(&"x".repeat(padding));
+        assert_eq!(oversized.len(), DEFAULT_MAX_BODY_BYTES + 1);
         let request = make_request("/v1/chat/completions");
         let mut default_ctx = make_ctx(&request, None);
         let mut default_body = Some(oversized.clone());
@@ -2079,13 +2122,13 @@ mod tests {
         );
 
         let raised_filter =
-            make_filter_with_body_limit("http://127.0.0.1:1/v1/chat/completions", "open", oversized.len() + 1);
+            make_filter_with_body_limit("http://127.0.0.1:1/v1/chat/completions", "open", oversized.len());
         let mut raised_ctx = make_ctx(&request, None);
         let mut raised_body = Some(oversized);
         let raised_action = raised_filter
             .on_request_body(&mut raised_ctx, &mut raised_body, true)
             .await
-            .expect("a body below the configured limit reaches normal routing");
+            .expect("a body at the configured limit reaches normal routing");
 
         assert!(
             matches!(raised_action, FilterAction::Continue),

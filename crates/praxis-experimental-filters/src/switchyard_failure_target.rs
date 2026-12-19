@@ -130,6 +130,27 @@ mod tests {
         let yaml = serde_yaml::from_str("cluster: failure-cluster\nmodel: failure-model\n").unwrap();
         let filter = SwitchyardFailureTargetFilter::from_config(&yaml).expect("target should parse");
         assert_eq!(filter.name(), "switchyard_failure_target");
+        assert_eq!(filter.request_body_access(), praxis_filter::BodyAccess::ReadWrite);
+        assert!(filter.selects_cluster());
+        assert_eq!(filter.selected_clusters(), ["failure-cluster"]);
+    }
+
+    #[tokio::test]
+    async fn waits_for_the_complete_body_before_rewriting() {
+        use crate::switchyard_route::tests::{make_ctx, make_request};
+
+        let yaml = serde_yaml::from_str("cluster: fallback\nmodel: backup\n").unwrap();
+        let filter = SwitchyardFailureTargetFilter::from_config(&yaml).unwrap();
+        let request = make_request("/v1/chat/completions");
+        let mut ctx = make_ctx(&request, None);
+        let original = bytes::Bytes::from_static(br#"{"model":"primary"}"#);
+        let mut body = Some(original.clone());
+        let action = filter.on_request_body(&mut ctx, &mut body, false).await.unwrap();
+        assert!(matches!(action, praxis_filter::FilterAction::Continue));
+        assert_eq!(body, Some(original));
+        let complete_action = filter.on_request_body(&mut ctx, &mut body, true).await.unwrap();
+        assert!(matches!(complete_action, praxis_filter::FilterAction::Continue));
+        assert_eq!(body.unwrap().as_ref(), br#"{"model":"backup"}"#);
     }
 
     #[test]

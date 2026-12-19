@@ -3,3 +3,7 @@ extend-exclude = ["Cargo.lock", "target/"]
 
 [default.extend-words]
 # Add project-specific identifiers that typos flags incorrectly.
+
+[type.maintainers]
+extend-glob = ["MAINTAINERS.md"]
+extend-ignore-re = ['\bNoy Itzikowitz\b']
