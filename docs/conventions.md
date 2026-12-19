@@ -628,8 +628,6 @@ its code. The gates:
   benchmarks do not count toward the limit. Split larger
   changes into a stack of reviewable PRs. Override label:
   `skip/pr-conventions` (reviewers only).
-- **Description**: every PR must explain what it does and
-  why.
 - **Commit format**: subjects follow the conventional
   commit format above.
 - **DCO**: every commit carries a `Signed-off-by`

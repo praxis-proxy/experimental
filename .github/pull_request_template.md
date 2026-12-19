@@ -1,6 +1,6 @@
-<!-- CI enforces a real description, conventional commit subjects,
-     Signed-off-by trailers, signed commits, and a 750-line size cap
-     on production code. See CONTRIBUTING.md. -->
+<!-- CI enforces conventional commit subjects, Signed-off-by trailers,
+     signed commits, and a 750-line size cap on production code.
+     See CONTRIBUTING.md. -->
 
 ## What?
 
