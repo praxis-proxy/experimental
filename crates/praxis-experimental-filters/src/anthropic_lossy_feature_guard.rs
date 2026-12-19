@@ -142,6 +142,32 @@ mod tests {
 
     use super::*;
 
+    #[tokio::test]
+    async fn guards_only_complete_messages_requests() {
+        use crate::switchyard_route::tests::{make_ctx, make_request};
+
+        let guard = AnthropicLossyFeatureGuard;
+        assert_eq!(guard.name(), "anthropic_lossy_feature_guard");
+        assert_eq!(guard.request_body_access(), BodyAccess::ReadOnly);
+        assert_eq!(guard.request_body_mode(), BodyMode::StreamBuffer { max_bytes: None });
+
+        for path in ["/v1/messages", "/v1/chat/completions"] {
+            let request = make_request(path);
+            let mut ctx = make_ctx(&request, None);
+            let original = Bytes::from_static(br#"{"thinking":{"type":"enabled"}}"#);
+            let mut body = Some(original.clone());
+            for complete in [false, true] {
+                let action = guard.on_request_body(&mut ctx, &mut body, complete).await.unwrap();
+                if complete && path == "/v1/messages" {
+                    assert!(matches!(action, FilterAction::Reject(error) if error.status == 400));
+                } else {
+                    assert!(matches!(action, FilterAction::Continue));
+                }
+                assert_eq!(body.as_ref(), Some(&original));
+            }
+        }
+    }
+
     /// Parses a static Anthropic request fixture.
     fn request(json: &str) -> serde_json::Value {
         serde_json::from_str(json).expect("fixture is valid JSON")
