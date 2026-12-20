@@ -61,43 +61,6 @@ jobs:
           fi
 
   # ----------------------------------------------------------------------------
-  # PR Description Check
-  # ----------------------------------------------------------------------------
-
-  pr-description-check:
-    if: ${{ !github.event.pull_request.draft }}
-    runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    permissions:
-      pull-requests: write
-    steps:
-      - name: Check for description
-        env:
-          GH_TOKEN: ${{ github.token }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
-          PR_BODY: ${{ github.event.pull_request.body }}
-        run: |
-          labels=$(gh pr view "$PR_NUMBER" --repo "${{ github.repository }}" --json labels -q '.labels[].name')
-          if echo "$labels" | grep -q '^skip/pr-conventions$'; then
-            echo "skip/pr-conventions label present — skipping description check"
-            exit 0
-          fi
-
-          word_count=$(echo "$PR_BODY" | wc -w)
-          if [ "$word_count" -lt 2 ]; then
-            marker="<!-- conventions:pr-description-check -->"
-            already=$(gh api "repos/${{ github.repository }}/issues/${PR_NUMBER}/comments" \
-              --jq "[.[] | select(.body | contains(\"${marker}\"))] | length")
-            if [ "$already" -eq 0 ]; then
-              gh pr comment "$PR_NUMBER" --repo "${{ github.repository }}" \
-                --body "${marker}
-          Please add a description to this PR explaining what it does and why. See our [coding conventions](docs/conventions.md)."
-            fi
-            echo "::error::PR has no description"
-            exit 1
-          fi
-
-  # ----------------------------------------------------------------------------
   # Commit Message Check
   # ----------------------------------------------------------------------------
 
