@@ -1,14 +1,12 @@
-# Epics organize implementation work for an accepted proposal.
-# See docs/proposals.md for the full lifecycle.
 name: Epic
 description: Track a large body of related work
 labels: ["epic", "triage/needs-triage"]
 body:
   - type: input
-    id: discussion
+    id: source
     attributes:
-      label: Originating Discussion
-      description: Link to the approved discussion (see docs/proposals.md)
+      label: Background
+      description: Link to the issue, proposal or discussion behind this epic.
     validations:
       required: true
   - type: textarea

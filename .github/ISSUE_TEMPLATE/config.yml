@@ -1,8 +1,8 @@
 blank_issues_enabled: true
 contact_links:
-  - name: Discussions
-    url: https://github.com/praxis-proxy/experimental/discussions
-    about: Ask questions or start a discussion
-  - name: Feature Request
+  - name: Questions and ideas
     url: https://github.com/orgs/praxis-proxy/discussions
-    about: Feature requests start as a Discussion, then move to a proposal and issue when accepted
+    about: Ask questions or discuss early ideas with the Praxis community.
+  - name: Feature requests
+    url: https://github.com/orgs/praxis-proxy/repositories
+    about: Choose the project that would ship the feature and open an issue there.

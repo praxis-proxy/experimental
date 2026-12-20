@@ -4,12 +4,12 @@
 
 Experimental filters, features, and builds for Praxis.
 
-Check out our [enhancements process] before using this repository.
+The maintainers [plan to archive this repository] on January 4, 2027.
+Existing experiments will remain available here. See [Contributing] to
+request a feature or move an experiment to its destination project.
 
-This repository is intentionally a proving ground. Features may change or be
-removed before they are promoted to a released Praxis repository.
-
-[enhancements process]:https://github.com/praxis-proxy/enhancements
+[plan to archive this repository]: https://github.com/praxis-proxy/experimental/issues/91
+[Contributing]: CONTRIBUTING.md#features-and-experiments
 
 ## Development
 
