@@ -6,6 +6,23 @@ do not follow the conventions will be rejected.
 
 [development conventions]: docs/conventions.md
 
+## Features and Experiments
+
+For questions or early ideas, use [Praxis Discussions]. To request a feature,
+open an issue in the [Praxis repository] where the feature belongs. Describe
+what you need and why. Follow the [proposal process] if maintainers request
+a written proposal.
+
+As the [archive notice] explains, existing experiments will remain here.
+To continue one, follow the destination project's [experimental PR process].
+Preserve the original Git authorship when migrating the commits.
+
+[Praxis Discussions]: https://github.com/orgs/praxis-proxy/discussions
+[Praxis repository]: https://github.com/orgs/praxis-proxy/repositories
+[proposal process]: https://github.com/praxis-proxy/enhancements/blob/main/docs/process.md
+[archive notice]: https://github.com/praxis-proxy/experimental/issues/91
+[experimental PR process]: https://github.com/praxis-proxy/enhancements/blob/main/docs/pr-review.md#experimental-prs
+
 ## Getting Started
 
 1. Fork the repository and clone your fork
@@ -19,23 +36,10 @@ Requirements are listed in [docs/development.md].
 
 ## Picking Up an Issue
 
-Only issues a maintainer has triaged (given a milestone
-and added to a project board) are open for contributors
-to take, and only at `Medium` or `Low` priority. Urgent
-and high-priority work is assigned by maintainers. If you
-self-assign something outside these rules, a bot unassigns
-it and points you back here. See [Picking Up Work] for the
-full policy.
+Before starting work here, check the issue's milestone, project board and
+priority. See [Picking Up Work] for when you can take an issue yourself.
 
 [Picking Up Work]: docs/development.md#picking-up-work
-
-## Larger Changes
-
-Features that span multiple PRs, introduce new
-architectural patterns, or affect the public interface
-go through the [proposal process].
-
-[proposal process]: https://github.com/praxis-proxy/enhancements/blob/main/docs/process.md
 
 ## Pull Request Gates
 

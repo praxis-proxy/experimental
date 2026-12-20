@@ -118,22 +118,6 @@ pass). Every issue and pull request should belong to
 a milestone. Milestones provide scope boundaries and
 help answer "what ships together?"
 
-### Priority Labels
-
-Priority labels indicate the order in which work
-within a milestone should be addressed. Every issue
-should have exactly one priority label:
-
-| Label | Description |
-| --- | --- |
-| `priority/critical` | Must be worked on immediately before anything else |
-| `priority/high` | Needs to be worked on immediately, defer to critical |
-| `priority/medium` | Resolve after high and critical |
-| `priority/low` | Resolve after all other priority levels |
-
-When picking up work, address issues in priority
-order: critical first, then high, medium, and low.
-
 ### Project Boards
 
 GitHub project boards visualize the state of work
@@ -141,3 +125,16 @@ across milestones. Use boards to track issues through
 their lifecycle (backlog, in progress, in review,
 done). Boards are the primary tool for stand-ups and
 status checks.
+
+### Picking Up Work
+
+Look for an unassigned issue with a milestone and a place on a project
+board. The `triage/accepted` label alone doesn't tell you whether the
+issue is on a board.
+
+Check the **Priority** field on the issue. Maintainers assign `Urgent`
+and `High` priority work. Contributors can take `Medium` and `Low` priority
+issues, starting with `Medium`.
+
+If the milestone, board or priority is missing, ask a maintainer to
+triage the issue before starting work.
