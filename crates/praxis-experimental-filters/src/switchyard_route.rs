@@ -10,7 +10,6 @@
 
 #![expect(
     clippy::large_futures,
-    clippy::large_stack_frames,
     clippy::too_many_lines,
     reason = "POC filter: pingora/switchyard types are large; sequential HTTP logic is clearer inline"
 )]
