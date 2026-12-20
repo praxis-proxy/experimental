@@ -72,7 +72,7 @@ Declared in root `Cargo.toml`; use
 `workspace = true` in crate `Cargo.toml` files:
 
 - `serde` (with derive), `thiserror`, `tracing`,
-  `tracing-subscriber` (env-filter, json), `tokio`
+  `tokio`
 
 ## Release Profile
 

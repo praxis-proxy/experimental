@@ -2,7 +2,6 @@
 name = "praxis-experimental-filters"
 description = "Experimental Praxis AI filters built around NVIDIA NeMo Switchyard"
 repository = "https://github.com/praxis-proxy/experimental"
-homepage = "https://github.com/praxis-proxy/experimental"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
