@@ -3637,7 +3637,7 @@ dependencies = [
  "serde_json",
  "sha2 0.11.2",
  "switchyard-libsy",
- "switchyard-protocol",
+ "switchyard-protocol 0.4.0",
  "switchyard-translation",
  "tempfile",
  "thiserror",
@@ -5483,7 +5483,7 @@ dependencies = [
  "rand 0.10.3",
  "serde",
  "serde_json",
- "switchyard-protocol",
+ "switchyard-protocol 0.2.0",
  "thiserror",
  "tokio",
  "tokio-stream",
@@ -5506,6 +5506,21 @@ dependencies = [
 ]
 
 [[package]]
+name = "switchyard-protocol"
+version = "0.4.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "e84dbbf9f8e25f35d2a67629f7bffd786e8e19b91301ec20dfbb627a9977bf7d"
+dependencies = [
+ "async-trait",
+ "futures",
+ "http 1.5.0",
+ "serde",
+ "serde_json",
+ "strum_macros 0.28.0",
+ "thiserror",
+]
+
+[[package]]
 name = "switchyard-translation"
 version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -5515,7 +5530,7 @@ dependencies = [
  "futures",
  "serde",
  "serde_json",
- "switchyard-protocol",
+ "switchyard-protocol 0.2.0",
  "thiserror",
 ]
 
